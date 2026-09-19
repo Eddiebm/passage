@@ -42,6 +42,7 @@ psql "$DATABASE_URL" -f db/migrations/001_init.sql
 psql "$DATABASE_URL" -f db/migrations/002_paystack_webhook_events.sql
 psql "$DATABASE_URL" -f db/migrations/003_reminder_jobs.sql
 psql "$DATABASE_URL" -f db/migrations/004_pin_recovery_tokens.sql
+psql "$DATABASE_URL" -f db/migrations/005_resource_bookings.sql
 ```
 
 (`POSTGRES_URL` works too if that is what your host injects.) On **Vercel**, add the [Neon](https://vercel.com/marketplace/neon) integration so `DATABASE_URL` is available to serverless routes, then run the same SQL once against the branch/database you use for production.
@@ -102,7 +103,7 @@ If none of the above are set, `/api/ocr` returns **503** and the UI shows the er
 | `RESEND_FROM_EMAIL` | Optional sender for Resend (e.g. `Passage <memorials@yourdomain.com>`). Defaults to Resend’s onboarding address when unset. |
 | `CRON_SECRET` | Protects `GET /api/cron/reminders` (Vercel Cron). Set on Vercel; cron sends `Authorization: Bearer <CRON_SECRET>`. Required for **scheduled** email reminders. |
 | `WHATSAPP_*` | **Phase 2** — Meta WhatsApp Business API (WABA). Not used in this MVP; coordinators use WhatsApp **copy** buttons instead. |
-| `PASSAGE_ADMIN_PASSWORD` | Protects `/admin` queue via `/api/admin/login` cookie session. |
+| `PASSAGE_ADMIN_PASSWORD` | Protects `/admin` review queue and `/admin/resources` venue/vendor catalog via `/api/admin/login` cookie session. |
 | `PASSAGE_SUPPORT_EMAIL` | Optional. Contact on `/privacy` and `/help` (e.g. `support@yourdomain.com`). |
 
 ### Mobile Money (Ghana)
@@ -135,6 +136,7 @@ Do not commit secrets; use `.env.local` (gitignored).
    psql "$DATABASE_URL" -f db/migrations/001_init.sql
    psql "$DATABASE_URL" -f db/migrations/002_paystack_webhook_events.sql
    psql "$DATABASE_URL" -f db/migrations/003_reminder_jobs.sql
+   psql "$DATABASE_URL" -f db/migrations/005_resource_bookings.sql
    ```
 
 2. **Environment variables** (Vercel production):
@@ -163,6 +165,7 @@ Do not commit secrets; use `.env.local` (gitignored).
    | `/memorial/ghana-muslim-example-2026` | Seeded Ghana Muslim programme example |
    | `/privacy` | Privacy policy |
    | `/design-lab` | All 73 memorial visual themes |
+   | `/resources` | Venue / memorial-park / vendor directory |
    | `/memorial/<slug>/contribute` | Paystack redirect or dev placeholder |
    | `/memorial/<slug>/print` | Print layout renders |
 
@@ -175,6 +178,7 @@ psql "$DATABASE_URL" -f db/migrations/001_init.sql
 psql "$DATABASE_URL" -f db/migrations/002_paystack_webhook_events.sql
 psql "$DATABASE_URL" -f db/migrations/003_reminder_jobs.sql
 psql "$DATABASE_URL" -f db/migrations/004_pin_recovery_tokens.sql
+psql "$DATABASE_URL" -f db/migrations/005_resource_bookings.sql
 ```
 
 Smoke-check key routes (server must be running for HTTP checks, or pass your production URL):
@@ -307,6 +311,26 @@ npm run theme-previews         # design-lab thumbnails only
 - **Uploads:** `POST /api/memorials/<slug>/images` with `slot=programme` returns a URL (does not add to gallery); attach via edit portal on an upload reading.
 - **Public display:** when `memorial_mode` is `programme` or `full`, public rows appear on `/memorial/<slug>` and `/memorial/<slug>/print` (respects `output_template` typography classes).
 - Edit portal: reorder, add from suggestions, manual forms, save via `PATCH` with PIN.
+
+## Venue / memorial-park / vendor bookings (MVP)
+
+Covers the physical-logistics side of a funeral that the digital memorial page doesn't: hall/venue
+hire, cemetery grave plots at a memorial park, catering, casket & hearse / embalming, and equipment
+hire (canopy, chairs, PA, generator).
+
+- **Directory:** `resource_providers` (a vendor/operator) and `bookable_resources` (a specific
+  offering under a provider — a hall, a plot, a catering package) — managed at **`/admin/resources`**
+  (same `PASSAGE_ADMIN_PASSWORD` session as the review queue). Browsable, no-login, at **`/resources`**
+  (`GET /api/resources`, optional `?category=`).
+- **Storage:** `db/migrations/005_resource_bookings.sql` (Postgres) with a **local JSON fallback**
+  under `.passage-dev/resource-bookings/{providers,resources,bookings}/` when `DATABASE_URL` is unset
+  — works out of the box in local dev, same as the rest of Passage's friction-free MVP story.
+- **Booking:** family coordinator picks a resource from the edit portal's **Venues, memorial park,
+  and vendors** panel and submits a request (`POST /api/memorials/<slug>/bookings`, PIN required).
+  Status (`requested` → `confirmed`/`cancelled`/`completed`) and payment status (`unpaid` →
+  `deposit_paid`/`paid`) are updated manually by the coordinator after paying the vendor directly —
+  there is no Paystack integration for these bookings in this phase.
+- **No new required environment variables** — works without `DATABASE_URL`.
 
 ## Sharing & distribution
 

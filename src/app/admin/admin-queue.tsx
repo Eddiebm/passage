@@ -51,7 +51,12 @@ export function AdminQueue() {
     <div className="min-h-full bg-[#1A1A1A] text-[#FAFAF8]">
       <SiteHeader />
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
-        <h1 className="text-2xl font-semibold">Internal review queue</h1>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h1 className="text-2xl font-semibold">Internal review queue</h1>
+          <Link href="/admin/resources" className="text-sm text-[#C9A02C] underline">
+            Venue &amp; vendor catalog →
+          </Link>
+        </div>
         {!loggedIn ? (
           <div className="space-y-3 rounded-lg border border-[#3D2B1F]/40 bg-[#3D2B1F]/20 p-4">
             <p className="text-sm text-[#FAFAF8]/80">

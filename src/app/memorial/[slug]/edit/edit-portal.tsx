@@ -42,6 +42,7 @@ import { SiteHeader } from '@/components/site-header'
 import { GallerySizeWarning } from '@/components/gallery-size-warning'
 import { MemorialImageFileInput } from '@/components/memorial-image-file-input'
 import { BankReconciliationPanel } from '@/components/bank-reconciliation-panel'
+import { ResourceBookingPanel } from '@/components/resource-booking-panel'
 import { ObituaryWordsPanel } from '@/components/obituary-words-panel'
 import {
   DeathCertificateScanPanel,
@@ -2536,6 +2537,16 @@ export function EditPortal({ slug }: { slug: string }) {
                 }}
                 onMessage={setMsg}
               />
+            </section>
+
+            <section className="space-y-3 rounded-lg border border-[#3D2B1F]/10 bg-white p-4">
+              <h2 className="font-semibold">Venues, memorial park, and vendors</h2>
+              <p className="text-sm text-[#1A1A1A]/70">
+                Book a hall or venue, a plot at a memorial park, catering, casket &amp; hearse, or equipment
+                hire from the Passage directory. Payment is tracked manually here after you pay the vendor
+                directly.
+              </p>
+              <ResourceBookingPanel slug={slug} pin={pin} onMessage={setMsg} />
             </section>
 
             <section className="space-y-3 rounded-lg border border-[#3D2B1F]/10 bg-white p-4">

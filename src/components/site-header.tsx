@@ -57,6 +57,9 @@ export function SiteHeader({ variant = 'default', memorialName, highlightTierMod
               <Link href="/design-lab" className="text-[var(--passage-header-text)]/85 hover:text-[var(--passage-header-link)]">
                 Appearances
               </Link>
+              <Link href="/resources" className="text-[var(--passage-header-text)]/85 hover:text-[var(--passage-header-link)]">
+                Venues &amp; vendors
+              </Link>
               <Link href={EXAMPLE_MEMORIAL_HREF} className="text-[var(--passage-header-text)]/85 hover:text-[var(--passage-header-link)]">
                 Example
               </Link>
@@ -119,6 +122,9 @@ export function SiteHeader({ variant = 'default', memorialName, highlightTierMod
             <div className="my-1 border-t border-[color-mix(in_srgb,var(--passage-rule)_10%,transparent)]" />
             <Link href="/design-lab" onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-sm text-[var(--passage-header-text)]/80 hover:bg-[color-mix(in_srgb,var(--passage-rule)_8%,transparent)]">
               Appearances
+            </Link>
+            <Link href="/resources" onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-sm text-[var(--passage-header-text)]/80 hover:bg-[color-mix(in_srgb,var(--passage-rule)_8%,transparent)]">
+              Venues &amp; vendors
             </Link>
             <Link href={EXAMPLE_MEMORIAL_HREF} onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-sm text-[var(--passage-header-text)]/80 hover:bg-[color-mix(in_srgb,var(--passage-rule)_8%,transparent)]">
               Example memorial

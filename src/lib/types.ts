@@ -271,6 +271,66 @@ export interface Tribute {
   approved: boolean
 }
 
+/** Venue/hall, memorial-park grave plot, catering, casket & hearse, or equipment hire. */
+export type ResourceCategory = 'venue' | 'cemetery_plot' | 'catering' | 'casket_hearse' | 'equipment'
+
+/** A vendor or operator (e.g. a memorial park, a caterer) offering one or more bookable resources. */
+export interface ResourceProvider {
+  id: string
+  name: string
+  category: ResourceCategory
+  city?: string
+  region?: string
+  contact_name?: string
+  contact_phone?: string
+  contact_email?: string
+  notes?: string
+  active: boolean
+  created_at: string
+}
+
+/** A specific offering under a provider (a hall, a grave plot, a catering package, a generator). */
+export interface BookableResource {
+  id: string
+  provider_id: string
+  category: ResourceCategory
+  name: string
+  description?: string
+  /** e.g. "plot", "seat", "day", "head" — for display next to price/quantity. */
+  unit_label?: string
+  price_minor?: number
+  currency: string
+  /** Total units available (e.g. plots in a section), if the provider tracks capacity. */
+  capacity_total?: number
+  /** Category-specific extras (e.g. plot section/row, menu items) — free-form. */
+  metadata?: Record<string, unknown>
+  active: boolean
+  created_at: string
+}
+
+export type ResourceBookingStatus = 'requested' | 'confirmed' | 'cancelled' | 'completed'
+export type ResourceBookingPaymentStatus = 'unpaid' | 'deposit_paid' | 'paid'
+
+/** A memorial's reservation of a bookable resource — payment is tracked manually (MVP). */
+export interface ResourceBooking {
+  id: string
+  memorial_slug: string
+  resource_id: string
+  provider_id: string
+  status: ResourceBookingStatus
+  booking_date?: string
+  quantity: number
+  amount_minor?: number
+  currency: string
+  payment_status: ResourceBookingPaymentStatus
+  payment_note?: string
+  requested_by_name?: string
+  requested_by_contact?: string
+  notes?: string
+  created_at: string
+  updated_at: string
+}
+
 export interface TraditionPreset {
   label: string
   openingLine: string
