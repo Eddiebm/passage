@@ -1,5 +1,6 @@
 'use client'
 
+import { generateAnnouncementAction } from '@/app/actions/ai'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
@@ -161,28 +162,19 @@ export function CreateWizard() {
     if (next === 7 && !form.announcement_text) {
       setGeneratingDraft(true)
       try {
-        const res = await fetch('/api/ai/announcement', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            memorial: {
-              deceased_name: form.deceased_name,
-              deceased_title: form.deceased_title,
-              deceased_family_house: form.deceased_family_house,
-              deceased_community: form.deceased_community,
-              date_of_birth: form.date_of_birth,
-              date_of_passing: form.date_of_passing,
-              tradition: form.tradition,
-              surviving_family: form.surviving_family.filter((m) => m.name.trim()),
-              allied_families: form.allied_families,
-              biography: form.biography,
-            },
-          }),
-        })
-        if (res.ok) {
-          const json = (await res.json()) as { text?: string }
-          if (json.text) update('announcement_text', json.text)
-        }
+        const text = await generateAnnouncementAction({
+          deceased_name: form.deceased_name,
+          deceased_title: form.deceased_title,
+          deceased_family_house: form.deceased_family_house,
+          deceased_community: form.deceased_community,
+          date_of_birth: form.date_of_birth,
+          date_of_passing: form.date_of_passing,
+          tradition: form.tradition,
+          surviving_family: form.surviving_family.filter((m) => m.name.trim()),
+          allied_families: form.allied_families,
+          biography: form.biography,
+        } as Parameters<typeof generateAnnouncementAction>[0])
+        if (text) update('announcement_text', text)
       } catch {
         // ignore — family can still edit manually
       } finally {

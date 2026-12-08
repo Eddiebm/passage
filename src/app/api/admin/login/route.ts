@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
-import { PASSAGE_ADMIN_COOKIE } from '@/lib/admin-session'
+import { signAdminToken, PASSAGE_ADMIN_COOKIE } from '@/lib/admin-session'
 
 export async function POST(request: Request) {
   const expected = process.env.PASSAGE_ADMIN_PASSWORD?.trim()
@@ -14,8 +14,9 @@ export async function POST(request: Request) {
   if (body.password !== expected) {
     return NextResponse.json({ error: 'Invalid password' }, { status: 401 })
   }
+  const token = await signAdminToken()
   const jar = await cookies()
-  jar.set(PASSAGE_ADMIN_COOKIE, '1', {
+  jar.set(PASSAGE_ADMIN_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',

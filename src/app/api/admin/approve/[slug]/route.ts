@@ -8,7 +8,7 @@ export async function POST(
   context: { params: Promise<{ slug: string }> },
 ) {
   const jar = await cookies()
-  if (!isAdminSession(jar)) {
+  if (!(await isAdminSession(jar))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
   const { slug } = await context.params

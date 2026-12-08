@@ -57,7 +57,7 @@ export function ObituaryWordsPanel({ memorial, slug, pin, onSaved, onMessage }: 
       const res = await fetch('/api/ai/obituary', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ memorial }),
+        body: JSON.stringify({ memorial, slug, pin }),
       })
       if (!res.ok) { onMessage?.('Could not generate obituary.'); return }
       await readSSE(res, (text) => setObituary((prev) => prev + text))
@@ -79,6 +79,8 @@ export function ObituaryWordsPanel({ memorial, slug, pin, onSaved, onMessage }: 
           text: obituary,
           language: lang,
           tier: memorial.memorial_mode ?? 'notice',
+          slug,
+          pin,
         }),
       })
       if (!res.ok) { onMessage?.('Translation failed.'); return }

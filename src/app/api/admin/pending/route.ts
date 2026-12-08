@@ -5,7 +5,7 @@ import { listMemorialsByStatus } from '@/lib/memorial-store'
 
 export async function GET() {
   const jar = await cookies()
-  if (!isAdminSession(jar)) {
+  if (!(await isAdminSession(jar))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
   const memorials = await listMemorialsByStatus('pending_review')
