@@ -1,0 +1,39 @@
+{
+  "repo": "passage",
+  "run_at": "2026-05-23 08:11",
+  "stack": [
+    "Anthropic",
+    "Google AI",
+    "Hono",
+    "Next.js",
+    "OpenAI",
+    "PostgreSQL",
+    "React",
+    "Redis",
+    "Vercel"
+  ],
+  "env_vars_found": [
+    "ANTHROPIC_API_KEY",
+    "BLOB_READ_WRITE_TOKEN",
+    "CRON_SECRET",
+    "DATABASE_URL",
+    "NEXT_PUBLIC_SITE_URL",
+    "NODE_ENV",
+    "OCR_SERVICE_KEY",
+    "OCR_SERVICE_URL",
+    "OPENAI_API_KEY",
+    "OPENROUTER_API_KEY",
+    "PASSAGE_ADMIN_PASSWORD",
+    "PASSAGE_SUPPORT_EMAIL",
+    "PAYSTACK_SECRET_KEY",
+    "POSTGRES_URL",
+    "RESEND_API_KEY",
+    "RESEND_FROM_EMAIL",
+    "VERCEL",
+    "VERCEL_URL"
+  ],
+  "secret_warnings_count": 0,
+  "leak_findings": [],
+  "files_scanned": 180,
+  "cost_usd": 0.3813
+}
